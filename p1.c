@@ -1,39 +1,37 @@
 #include <stdio.h>
-#include <stdlib.h>
 
-struct Day {
-    char *name;
-    int date;
-    char *activity;
-} c[7];
-
-void create() {
-    for(int i=0;i<7;i++) {
-        c[i].name=malloc(20);
-        c[i].activity=malloc(100);
-    }
-}
-
-void read() 
+struct Day
 {
-    for(int i=0;i<7;i++) {
-        printf("Enter day: ");
-        scanf("%s",c[i].name);
+    char name[20];
+    int date;
+    char activity[100];
+};
+
+int main()
+{
+    struct Day cal[7];
+    int i;
+
+    for(i = 0; i < 7; i++)
+    {
+        printf("Enter day name: ");
+        scanf("%s", cal[i].name);
+
         printf("Enter date: ");
-        scanf("%d",&c[i].date);
+        scanf("%d", &cal[i].date);
+
         printf("Enter activity: ");
-        scanf(" %[^\n]",c[i].activity);
+        scanf(" %[^\n]", cal[i].activity);
     }
-}
 
-void display() {
-    for(int i=0;i<7;i++)
-        printf("%s %d %s\n",c[i].name,c[i].date,c[i].activity);
-}
+    printf("\nDAY\tDATE\tACTIVITY\n");
 
-int main() {
-    create();
-    read();
-    display();
+    for(i = 0; i < 7; i++)
+    {
+        printf("%s\t%d\t%s\n",
+        cal[i].name, cal[i].date,
+        cal[i].activity);
+    }
+
     return 0;
 }
