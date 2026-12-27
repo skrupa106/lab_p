@@ -1,59 +1,80 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct node {
+struct node
+{
     int data;
-    struct node *left,*right;
+    struct node *left, *right;
 };
 
-struct node *create() {
-    int x;
-    struct node *n;
+struct node* create(int x)
+{
+    struct node *p;
 
-    printf("Enter data (-1 for no node): ");
-    scanf("%d",&x);
+    p = malloc(sizeof(struct node));
 
-    if(x==-1)
-        return NULL;
+    p->data = x;
+    p->left = NULL;
+    p->right = NULL;
 
-    n=malloc(sizeof(struct node));
-    n->data=x;
-
-    printf("Left of %d\n",x);
-    n->left=create();
-
-    printf("Right of %d\n",x);
-    n->right=create();
-
-    return n;
+    return p;
 }
 
-int total(struct node *r) {
-    if(r==NULL)
+int total(struct node *root)
+{
+    if(root == NULL)
         return 0;
-    return 1+total(r->left)+total(r->right);
+
+    return 1 + total(root->left)
+             + total(root->right);
 }
 
-int leaf(struct node *r) {
-    if(r==NULL)
+int leaf(struct node *root)
+{
+    if(root == NULL)
         return 0;
-    if(r->left==NULL && r->right==NULL)
+
+    if(root->left == NULL &&
+       root->right == NULL)
         return 1;
-    return leaf(r->left)+leaf(r->right);
+
+    return leaf(root->left)
+         + leaf(root->right);
 }
 
-int nonleaf(struct node *r) {
-    if(r==NULL || (r->left==NULL && r->right==NULL))
+int nonleaf(struct node *root)
+{
+    if(root == NULL)
         return 0;
-    return 1+nonleaf(r->left)+nonleaf(r->right);
+
+    if(root->left == NULL &&
+       root->right == NULL)
+        return 0;
+
+    return 1 + nonleaf(root->left)
+             + nonleaf(root->right);
 }
 
-int main() {
-    struct node *root=create();
+int main()
+{
+    struct node *root;
 
-    printf("Leaf nodes = %d\n",leaf(root));
-    printf("Non-leaf nodes = %d\n",nonleaf(root));
-    printf("Total nodes = %d\n",total(root));
+    root = create(10);
+
+    root->left = create(20);
+    root->right = create(30);
+
+    root->left->left = create(40);
+    root->left->right = create(50);
+
+    root->right->left = create(60);
+    root->right->right = create(70);
+
+    printf("Total Nodes = %d\n", total(root));
+
+    printf("Leaf Nodes = %d\n", leaf(root));
+
+    printf("Non-Leaf Nodes = %d\n", nonleaf(root));
 
     return 0;
 }
