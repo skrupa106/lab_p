@@ -1,98 +1,160 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct node {
-    char usn[20],name[30],branch[20],phone[15];
+struct Student
+{
+    char usn[20], name[30];
     int sem;
-    struct node *next;
+    struct Student *next;
 };
 
-struct node *head=NULL;
+struct Student *head = NULL;
 
-void create() {
-    struct node *n;
-    int count;
+struct Student* create()
+{
+    struct Student *p;
+
+    p = malloc(sizeof(struct Student));
+
+    printf("Enter USN: ");
+    scanf("%s", p->usn);
+
+    printf("Enter Name: ");
+    scanf("%s", p->name);
+
+    printf("Enter Semester: ");
+    scanf("%d", &p->sem);
+
+    p->next = NULL;
+
+    return p;
+}
+
+void createList()
+{
+    int n, i;
+    struct Student *p;
+
     printf("Enter number of students: ");
-    scanf("%d",&count);
+    scanf("%d", &n);
 
-    for(int i=0;i<count;i++) {
-        n=malloc(sizeof(struct node));
-        printf("Enter USN Name Branch Sem Phone: ");
-        scanf("%s %s %s %d %s",n->usn,n->name,n->branch,&n->sem,n->phone);
-        n->next=head;
-        head=n;
+    for(i = 0; i < n; i++)
+    {
+        p = create();
+        p->next = head;
+        head = p;
     }
 }
 
-void display() {
-    struct node *t=head;
-    int count=0;
+void display()
+{
+    struct Student *p = head;
+    int count = 0;
 
-    while(t!=NULL) {
-        printf("%s %s %s %d %s\n",t->usn,t->name,t->branch,t->sem,t->phone);
+    if(head == NULL)
+    {
+        printf("List is empty\n");
+        return;
+    }
+
+    while(p != NULL)
+    {
+        printf("\nUSN: %s", p->usn);
+        printf("\nName: %s", p->name);
+        printf("\nSemester: %d\n", p->sem);
+
         count++;
-        t=t->next;
+        p = p->next;
     }
-    printf("Total nodes: %d\n",count);
+
+    printf("\nTotal nodes = %d\n", count);
 }
 
-void insertEnd() {
-    struct node *n=malloc(sizeof(struct node)),*t=head;
-    printf("Enter USN Name Branch Sem Phone: ");
-    scanf("%s %s %s %d %s",n->usn,n->name,n->branch,&n->sem,n->phone);
-    n->next=NULL;
+void insertEnd()
+{
+    struct Student *p = create();
+    struct Student *temp = head;
 
-    if(head==NULL) {
-        head=n;
-        return;
+    if(head == NULL)
+        head = p;
+    else
+    {
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = p;
     }
-    while(t->next!=NULL)
-        t=t->next;
-    t->next=n;
 }
 
-void deleteEnd() {
-    struct node *t=head,*p;
+void deleteEnd()
+{
+    struct Student *temp = head;
 
-    if(head==NULL) {
+    if(head == NULL)
+    {
         printf("List is empty\n");
         return;
     }
-    if(head->next==NULL) {
-        head=NULL;
-        free(t);
+
+    if(head->next == NULL)
+    {
+        free(head);
+        head = NULL;
         return;
     }
-    while(t->next!=NULL) {
-        p=t;
-        t=t->next;
-    }
-    p->next=NULL;
-    free(t);
+
+    while(temp->next->next != NULL)
+        temp = temp->next;
+
+    free(temp->next);
+    temp->next = NULL;
 }
 
-void deleteFront() {
-    struct node *t=head;
-    if(head==NULL)
+void insertFront()
+{
+    struct Student *p = create();
+
+    p->next = head;
+    head = p;
+}
+
+void deleteFront()
+{
+    struct Student *temp;
+
+    if(head == NULL)
+    {
         printf("List is empty\n");
-    else {
-        head=head->next;
-        free(t);
+        return;
     }
+
+    temp = head;
+    head = head->next;
+    free(temp);
 }
 
-int main() {
+int main()
+{
     int ch;
-    while(1) {
-        printf("\n1.Create 2.Display 3.Insert End 4.Delete End 5.Delete Front 6.Exit\n");
-        scanf("%d",&ch);
-        switch(ch) {
-            case 1: create(); break;
+
+    while(1)
+    {
+        printf("\n1.Create\n2.Display\n");
+        printf("3.Insert End\n4.Delete End\n");
+        printf("5.Insert Front\n6.Delete Front\n7.Exit\n");
+
+        scanf("%d", &ch);
+
+        switch(ch)
+        {
+            case 1: createList(); break;
             case 2: display(); break;
             case 3: insertEnd(); break;
             case 4: deleteEnd(); break;
-            case 5: deleteFront(); break;
-            case 6: return 0;
+            case 5: insertFront(); break;
+            case 6: deleteFront(); break;
+            case 7: return 0;
+            default: printf("Invalid choice\n");
         }
     }
 }
